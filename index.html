@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 5 Unit 10c — Just a note...</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@import url('https://cdn.fontsource.com/poppins/400-700.css');
+@import url('https://cdn.fontsource.com/nunito/400-700-900.css');
+* { font-family: 'Nunito', 'Poppins', sans-serif; }
+body { background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 50%, #e1f5fe 100%); min-height: 100vh; }
+.bg-health { background: linear-gradient(180deg, #e0f7fa 0%, #ffffff 30%, #f0f9ff 60%, #e0f2fe 100%); }
+.card-3d { transition: transform 0.3s, box-shadow 0.3s; }
+.card-3d:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+.game-card { transition: all 0.3s; cursor: pointer; }
+.game-card:hover { transform: scale(1.05); }
+.game-card.flipped { background: linear-gradient(135deg, #f093fb, #f5576c); }
+.game-card.matched { background: linear-gradient(135deg, #4facfe, #00f2fe); opacity: 0.6; }
+.btn-3d { background: linear-gradient(135deg, #06b6d4, #0ea5e9); color: white; border: none; padding: 16px 32px; border-radius: 20px; font-size: 22px; font-weight: 700; cursor: pointer; transition: all 0.3s; box-shadow: 0 6px 0 #0284c7, 0 8px 20px rgba(0,0,0,0.2); }
+.btn-3d:hover { transform: translateY(-3px); box-shadow: 0 9px 0 #0284c7, 0 12px 25px rgba(0,0,0,0.3); }
+.btn-3d:active { transform: translateY(2px); box-shadow: 0 3px 0 #0284c7, 0 4px 10px rgba(0,0,0,0.2); }
+.btn-success { background: linear-gradient(135deg, #43e97b, #38f9d7); color: #1a5c2a; box-shadow: 0 6px 0 #2a9d5c, 0 8px 20px rgba(0,0,0,0.2); }
+.btn-danger { background: linear-gradient(135deg, #f5576c, #ff6b6b); color: white; box-shadow: 0 6px 0 #c4405a, 0 8px 20px rgba(0,0,0,0.2); }
+.btn-warning { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #78350f; box-shadow: 0 6px 0 #d97706, 0 8px 20px rgba(0,0,0,0.2); }
+.section-card { background: rgba(255,255,255,0.97); border-radius: 32px; padding: 40px; margin: 32px 0; box-shadow: 0 10px 40px rgba(0,0,0,0.15); }
+.vocab-img { width: 280px; height: 260px; object-fit: cover; border-radius: 24px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+.grammar-box { background: linear-gradient(135deg, #ffecd2, #fcb69f); border-radius: 24px; padding: 32px; margin: 20px 0; }
+.can-box { background: linear-gradient(135deg, #a8edea, #fed6e3); border-radius: 24px; padding: 32px; margin: 20px 0; }
+.tab-btn { padding: 14px 28px; border: none; background: rgba(255,255,255,0.5); border-radius: 20px 20px 0 0; font-weight: 700; font-size: 20px; cursor: pointer; transition: all 0.3s; }
+.tab-btn.active { background: white; color: #06b6d4; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.score-badge { background: linear-gradient(135deg, #f093fb, #f5576c); color: white; padding: 10px 24px; border-radius: 30px; font-weight: 900; font-size: 24px; }
+.quiz-option { padding: 20px 28px; margin: 10px 0; border: 4px solid #e2e8f0; border-radius: 20px; cursor: pointer; transition: all 0.3s; font-weight: 700; font-size: 24px; }
+.quiz-option:hover { border-color: #06b6d4; background: #f0f9ff; }
+.quiz-option.selected { border-color: #06b6d4; background: #e0f2fe; }
+.quiz-option.correct-answer { border-color: #22c55e; background: #dcfce7; }
+.quiz-option.wrong-answer { border-color: #ef4444; background: #fee2e2; }
+.fill-input { border: 4px dashed #06b6d4; border-radius: 16px; padding: 12px 20px; font-size: 26px; font-weight: 700; text-align: center; min-width: 200px; transition: all 0.3s; }
+.fill-input:focus { border-style: solid; outline: none; box-shadow: 0 0 0 4px rgba(6,182,212,0.2); }
+.fill-input.correct { border-color: #22c55e; background: #dcfce7; }
+.fill-input.wrong { border-color: #ef4444; background: #fee2e2; }
+.word-bank-item { background: linear-gradient(135deg, #06b6d4, #0ea5e9); color: white; padding: 14px 24px; border-radius: 16px; margin: 6px; cursor: pointer; font-weight: 700; font-size: 22px; transition: all 0.3s; }
+.word-bank-item:hover { transform: scale(1.1); }
+.word-bank-item.used { opacity: 0.4; pointer-events: none; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.animate-in { animation: fadeIn 0.5s ease-out; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.bounce { animation: bounce 0.6s ease-in-out; }
+.quick-match-img { width: 240px; height: 200px; object-fit: cover; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal-content { background: white; border-radius: 28px; padding: 36px; max-width: 700px; width: 90%; max-height: 80vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #06b6d4, #0ea5e9); border-radius: 4px; }
+.note-card { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 3px solid #d97706; border-radius: 16px; padding: 28px; font-family: 'Courier New', monospace; }
+.health-advice-img { width: 280px; height: 260px; object-fit: cover; border-radius: 24px; margin: 0 auto 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+@keyframes checkmark { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+.checkmark-anim { animation: checkmark 0.3s ease-out; display: inline-block; }
+</style>
+</head>
+<body class="bg-health">
+<div class="max-w-7xl mx-auto px-4 py-6 relative z-10">
+
+<!-- HEADER -->
+<div class="text-center mb-8 animate-in">
+<div class="inline-block bg-white/95 rounded-3xl px-10 py-8 shadow-2xl">
+<h1 class="text-6xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-600 mb-2">Spotlight 5</h1>
+<h2 class="text-4xl md:text-5xl font-bold text-gray-700">Unit 10c — Just a note... 💊</h2>
+<p class="text-2xl text-gray-500 mt-2">Здоровье и записки 📝</p>
+</div>
+</div>
+
+<!-- NAVIGATION TABS -->
+<div class="flex flex-wrap justify-center gap-3 mb-6 relative z-20">
+<button class="tab-btn active" onclick="showTab('vocab')">💊 Vocabulary</button>
+<button class="tab-btn" onclick="showTab('grammar')">📝 Word Formation</button>
+<button class="tab-btn" onclick="showTab('notes')">📝 Writing Notes</button>
+<button class="tab-btn" onclick="showTab('games')">🎮 7 Игр</button>
+<button class="tab-btn" onclick="showTab('reading')">📖 Reading</button>
+<button class="tab-btn" onclick="showTab('extra')">⭐ Extra Tasks</button>
+<button class="tab-btn" onclick="showTab('homework')">📝 Домашнее задание</button>
+</div>
+
+<!-- ==================== VOCABULARY ==================== -->
+<div id="tab-vocab" class="tab-content active">
+<div class="section-card animate-in">
+<h2 class="text-4xl font-black text-center text-cyan-600 mb-6">💊 Health Matters — Проблемы со здоровьем</h2>
+<p class="text-2xl text-center text-gray-600 mb-10">Что болит? Давай узнаем!</p>
+
+<!-- Health Problems Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+<div class="card-3d bg-gradient-to-br from-red-100 to-pink-100 rounded-3xl p-8 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1cec35d59-b74e-4c84-ad99-ab52c55de1cb.png" class="vocab-img w-full h-72 object-cover rounded-2xl mb-4">
+<p class="text-4xl font-black text-gray-800">headache</p>
+<p class="text-2xl text-gray-600">головная боль</p>
+<p class="text-2xl text-red-600 font-semibold mt-3">"I've got a headache."</p>
+</div>
+<div class="card-3d bg-gradient-to-br from-yellow-100 to-orange-100 rounded-3xl p-8 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1db4e62a3-beec-4473-8e87-fe3c811838ea.png" class="vocab-img w-full h-72 object-cover rounded-2xl mb-4">
+<p class="text-4xl font-black text-gray-800">toothache</p>
+<p class="text-2xl text-gray-600">зубная боль</p>
+<p class="text-2xl text-yellow-600 font-semibold mt-3">"I've got a toothache."</p>
+</div>
+<div class="card-3d bg-gradient-to-br from-blue-100 to-cyan-100 rounded-3xl p-8 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1b674eb56-4050-43db-ac1b-9f3373285ce4.png" class="vocab-img w-full h-72 object-cover rounded-2xl mb-4">
+<p class="text-4xl font-black text-gray-800">stomachache</p>
+<p class="text-2xl text-gray-600">боль в животе</p>
+<p class="text-2xl text-blue-600 font-semibold mt-3">"I've got a stomachache."</p>
+</div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+<div class="card-3d bg-gradient-to-br from-purple-100 to-indigo-100 rounded-3xl p-8 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/19dea71e9-9bac-4ddc-ba14-e5c508cd523a.png" class="vocab-img w-full h-72 object-cover rounded-2xl mb-4">
+<p class="text-4xl font-black text-gray-800">temperature</p>
+<p class="text-2xl text-gray-600">температура (жар)</p>
+<p class="text-2xl text-purple-600 font-semibold mt-3">"I've got a temperature."</p>
+</div>
+<div class="card-3d bg-gradient-to-br from-orange-100 to-red-100 rounded-3xl p-8 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/189efef13-830c-47fb-adef-6a7d33521782.png" class="vocab-img w-full h-72 object-cover rounded-2xl mb-4">
+<p class="text-4xl font-black text-gray-800">sunburn</p>
+<p class="text-2xl text-gray-600">солнечный ожог</p>
+<p class="text-2xl text-orange-600 font-semibold mt-3">"I've got sunburn."</p>
+</div>
+</div>
+
+<!-- Health Advice WITH IMAGES -->
+<h3 class="text-3xl font-black text-center text-green-600 mb-8 mt-12">💊 Health Advice — Советы для здоровья</h3>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+<div class="card-3d bg-gradient-to-br from-green-100 to-emerald-100 rounded-3xl p-8 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/102bd84a0-8c7b-41f9-93d8-5196ac77482a.png" class="health-advice-img w-full h-72 object-cover rounded-2xl mb-4">
+<p class="text-4xl font-black text-gray-800">take an aspirin</p>
+<p class="text-2xl text-gray-600">принять аспирин</p>
+</div>
+<div class="card-3d bg-gradient-to-br from-teal-100 to-cyan-100 rounded-3xl p-8 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1bb6d1af2-dfcc-48b0-87b9-a88a57c9c135.png" class="health-advice-img w-full h-72 object-cover rounded-2xl mb-4">
+<p class="text-4xl font-black text-gray-800">see a dentist</p>
+<p class="text-2xl text-gray-600">пойти к стоматологу</p>
+</div>
+<div class="card-3d bg-gradient-to-br from-blue-100 to-indigo-100 rounded-3xl p-8 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/105601c32-9f82-4976-a3b1-1dfd31bbac4f.png" class="health-advice-img w-full h-72 object-cover rounded-2xl mb-4">
+<p class="text-4xl font-black text-gray-800">see a doctor</p>
+<p class="text-2xl text-gray-600">пойти к врачу</p>
+</div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+<div class="card-3d bg-gradient-to-br from-orange-100 to-amber-100 rounded-3xl p-8 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/188120aaf-c4e1-4a6d-992c-583a39f25bb5.png" class="health-advice-img w-full h-72 object-cover rounded-2xl mb-4">
+<p class="text-4xl font-black text-gray-800">put lotion on</p>
+<p class="text-2xl text-gray-600">нанести лосьон/крем</p>
+</div>
+<div class="card-3d bg-gradient-to-br from-purple-100 to-pink-100 rounded-3xl p-8 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1d87735bc-0b2f-4bfd-bb42-9b6b1f927e6e.png" class="health-advice-img w-full h-72 object-cover rounded-2xl mb-4">
+<p class="text-4xl font-black text-gray-800">take medicine</p>
+<p class="text-2xl text-gray-600">принять лекарство</p>
+</div>
+</div>
+
+<!-- What's wrong dialogue -->
+<div class="grammar-box">
+<h3 class="text-3xl font-black text-gray-800 mb-6">💬 Диалог: What's wrong with...?</h3>
+<div class="bg-white rounded-2xl p-8 shadow-inner">
+<p class="text-2xl font-bold text-cyan-700 mb-4">A: What's wrong with Mary?</p>
+<p class="text-2xl text-gray-700 mb-4">B: She's got a temperature.</p>
+<p class="text-2xl font-bold text-green-700 mb-6">A: She should take an aspirin.</p>
+<hr class="my-6">
+<p class="text-2xl font-bold text-cyan-700 mb-4">A: What's wrong with Dennis?</p>
+<p class="text-2xl text-gray-700 mb-4">B: He's got a toothache.</p>
+<p class="text-2xl font-bold text-green-700 mb-6">A: He should see a dentist.</p>
+</div>
+</div>
+</div>
+
+<!-- VOCAB QUIZ -->
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-cyan-600 mb-8">🎯 Quiz: Кто это? Выбери правильный ответ!</h2>
+<div id="vocab-quiz"></div>
+</div>
+
+<!-- HEALTH ADVICE QUIZ -->
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-green-600 mb-8">💊 Quiz: Что нужно сделать?</h2>
+<div id="advice-quiz"></div>
+</div>
+</div>
+
+<!-- ==================== GRAMMAR: WORD FORMATION ==================== -->
+<div id="tab-grammar" class="tab-content">
+<div class="section-card animate-in">
+<h2 class="text-4xl font-black text-center text-cyan-600 mb-6">📝 Word Formation — Словообразование</h2>
+<p class="text-2xl text-center text-gray-600 mb-8">Суффиксы -tion и -sion</p>
+
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/103fb483f-fe1c-49f8-ace3-1489e8739954.png" class="w-full max-w-2xl mx-auto rounded-3xl mb-10 shadow-xl">
+
+<!-- EXPLANATION -->
+<div class="grammar-box">
+<h3 class="text-3xl font-black text-gray-800 mb-6">📌 Что такое суффиксы -tion и -sion?</h3>
+<div class="bg-white rounded-2xl p-8 shadow-inner">
+<p class="text-2xl text-gray-700 mb-6">Суффиксы <strong>-tion</strong> и <strong>-sion</strong> помогают образовать <strong>существительные</strong> от <strong>глаголов</strong>.</p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+<div class="bg-blue-50 rounded-2xl p-6">
+<p class="text-2xl font-bold text-blue-700 mb-4">📌 Суффикс -tion</p>
+<div class="space-y-4">
+<div class="bg-white rounded-xl p-4">
+<p class="text-2xl font-bold">celebrate → <span class="text-blue-600">celebration</span></p>
+<p class="text-xl text-gray-500">праздновать → празднование</p>
+</div>
+<div class="bg-white rounded-xl p-4">
+<p class="text-2xl font-bold">attract → <span class="text-blue-600">attraction</span></p>
+<p class="text-xl text-gray-500">привлекать → достопримечательность</p>
+</div>
+<div class="bg-white rounded-xl p-4">
+<p class="text-2xl font-bold">educate → <span class="text-blue-600">education</span></p>
+<p class="text-xl text-gray-500">обучать → образование</p>
+</div>
+</div>
+</div>
+<div class="bg-purple-50 rounded-2xl p-6">
+<p class="text-2xl font-bold text-purple-700 mb-4">📌 Суффикс -sion</p>
+<div class="space-y-4">
+<div class="bg-white rounded-xl p-4">
+<p class="text-2xl font-bold">discuss → <span class="text-purple-600">discussion</span></p>
+<p class="text-xl text-gray-500">обсуждать → обсуждение</p>
+</div>
+<div class="bg-white rounded-xl p-4">
+<p class="text-2xl font-bold">decide → <span class="text-purple-600">decision</span></p>
+<p class="text-xl text-gray-500">решать → решение</p>
+</div>
+<div class="bg-white rounded-xl p-4">
+<p class="text-2xl font-bold">excursion</p>
+<p class="text-xl text-gray-500">экскурсия</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- PATTERN -->
+<div class="grammar-box mt-8">
+<h3 class="text-3xl font-black text-gray-800 mb-6">📌 Как образовать существительное?</h3>
+<div class="bg-white rounded-2xl p-8 shadow-inner">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-green-50 rounded-2xl p-6 text-center">
+<p class="text-2xl text-gray-500 mb-3">Глагол</p>
+<p class="text-4xl font-bold text-gray-800">celebrate</p>
+<p class="text-xl text-gray-500">праздновать</p>
+</div>
+<div class="bg-blue-50 rounded-2xl p-6 text-center">
+<p class="text-2xl text-gray-500 mb-3">+ Суффикс</p>
+<p class="text-4xl font-bold text-blue-600">-tion</p>
+</div>
+<div class="bg-purple-50 rounded-2xl p-6 text-center">
+<p class="text-2xl text-gray-500 mb-3">= Существительное</p>
+<p class="text-4xl font-bold text-purple-600">celebration</p>
+<p class="text-xl text-gray-500">празднование</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- MORE EXAMPLES -->
+<div class="grammar-box mt-8">
+<h3 class="text-3xl font-black text-gray-800 mb-6">📌 Больше примеров</h3>
+<div class="bg-white rounded-2xl p-8 shadow-inner">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-yellow-50 rounded-2xl p-6">
+<p class="text-2xl font-bold text-gray-700 mb-3">⚡ act → <span class="text-yellow-600 font-black">action</span> (действие)</p>
+<p class="text-2xl font-bold text-gray-700 mb-3">⚡ inform → <span class="text-yellow-600 font-black">information</span> (информация)</p>
+<p class="text-2xl font-bold text-gray-700 mb-3">⚡ solve → <span class="text-yellow-600 font-black">solution</span> (решение)</p>
+</div>
+<div class="bg-pink-50 rounded-2xl p-6">
+<p class="text-2xl font-bold text-gray-700 mb-3">⚡ invite → <span class="text-pink-600 font-black">invitation</span> (приглашение)</p>
+<p class="text-2xl font-bold text-gray-700 mb-3">⚡ suggest → <span class="text-pink-600 font-black">suggestion</span> (предложение)</p>
+<p class="text-2xl font-bold text-gray-700 mb-3">⚡ impress → <span class="text-pink-600 font-black">impression</span> (впечатление)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- WORD FORMATION PRACTICE -->
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-cyan-600 mb-8">🎯 Practice: Образуй существительное!</h2>
+<div id="wf-practice"></div>
+</div>
+
+<!-- WORD FORMATION MATCH -->
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-cyan-600 mb-8">🔗 Соедини глагол с существительным</h2>
+<div id="wf-match"></div>
+</div>
+</div>
+
+<!-- ==================== WRITING NOTES ==================== -->
+<div id="tab-notes" class="tab-content">
+<div class="section-card animate-in">
+<h2 class="text-4xl font-black text-center text-cyan-600 mb-6">📝 Writing a Note — Написание записок</h2>
+<p class="text-2xl text-center text-gray-600 mb-8">Как писать короткие неформальные записки</p>
+
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/103fb483f-fe1c-49f8-ace3-1489e8739954.png" class="w-full max-w-2xl mx-auto rounded-3xl mb-10 shadow-xl">
+
+<!-- STUDY SKILLS BOX -->
+<div class="can-box">
+<h3 class="text-3xl font-black text-gray-800 mb-6">📌 Study Skills: Writing a note</h3>
+<div class="bg-white rounded-2xl p-8 shadow-inner">
+<p class="text-2xl text-gray-700 mb-6">Записки (notes) — это короткие и неформальные сообщения. В них мы можем опускать:</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="bg-blue-50 rounded-2xl p-6">
+<p class="text-2xl font-bold text-blue-700 mb-4">❌ Что можно опустить:</p>
+<ul class="text-xl text-gray-700 space-y-3">
+<li>❌ местоимения: <strong>I, you, he</strong></li>
+<li>❌ притяжательные: <strong>my, your</strong></li>
+<li>❌ артикли: <strong>the, a</strong></li>
+<li>❌ глаголы: <strong>am, is, are</strong></li>
+</ul>
+</div>
+<div class="bg-green-50 rounded-2xl p-6">
+<p class="text-2xl font-bold text-green-700 mb-4">📝 Сокращения:</p>
+<ul class="text-xl text-gray-700 space-y-3">
+<li>out = <strong>I am out</strong></li>
+<li>B = <strong>be</strong></li>
+<li>got = <strong>have got</strong></li>
+<li>til = <strong>until</strong></li>
+<li>U = <strong>you</strong></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+<!-- EXAMPLE NOTES -->
+<div class="can-box mt-8">
+<h3 class="text-3xl font-black text-gray-800 mb-6">📌 Пример записки A</h3>
+<div class="note-card">
+<p class="text-2xl text-gray-800 mb-3">Hi Matt,</p>
+<p class="text-2xl text-gray-800 mb-3">Out to get lotion from pharmacy – got sunburn! Meet U at reception at 3!</p>
+<p class="text-2xl text-gray-800">Sally</p>
+</div>
+<div class="bg-white rounded-2xl p-8 mt-6 shadow-inner">
+<p class="text-2xl font-bold text-cyan-700 mb-4">🔍 Разбор:</p>
+<ul class="text-xl text-gray-700 space-y-3">
+<li><strong>Out to get</strong> = I am out to get (Я вышла за)</li>
+<li><strong>got sunburn</strong> = I've got sunburn (У меня солнечный ожог)</li>
+<li><strong>Meet U</strong> = Meet you (Встретимся)</li>
+<li><strong>reception</strong> = the reception (ресепшен)</li>
+</ul>
+</div>
+</div>
+
+<div class="can-box mt-8">
+<h3 class="text-3xl font-black text-gray-800 mb-6">📌 Пример записки B</h3>
+<div class="note-card">
+<p class="text-2xl text-gray-800 mb-3">Sally,</p>
+<p class="text-2xl text-gray-800 mb-3">Can't B there at 3. Will B at beach with family 'til 4. What about 5 at pool? Hope sunburn better – stay out of sun!</p>
+<p class="text-2xl text-gray-800">Matt</p>
+<p class="text-2xl text-gray-800 mt-3">P.S. Won't B late!</p>
+</div>
+<div class="bg-white rounded-2xl p-8 mt-6 shadow-inner">
+<p class="text-2xl font-bold text-cyan-700 mb-4">🔍 Разбор:</p>
+<ul class="text-xl text-gray-700 space-y-3">
+<li><strong>Can't B</strong> = Can't be (Не могу быть)</li>
+<li><strong>Will B</strong> = Will be (Буду)</li>
+<li><strong>'til 4</strong> = until 4 (до 4)</li>
+<li><strong>Hope sunburn better</strong> = I hope your sunburn is better (Надеюсь, ожог стал лучше)</li>
+<li><strong>Won't B</strong> = Won't be (Не буду)</li>
+</ul>
+</div>
+</div>
+
+<!-- REWRITING PRACTICE -->
+<div class="grammar-box mt-8">
+<h3 class="text-3xl font-black text-gray-800 mb-6">📌 Переписываем предложения в форме записки</h3>
+<div class="bg-white rounded-2xl p-8 shadow-inner space-y-6">
+<div class="bg-blue-50 rounded-2xl p-6">
+<p class="text-2xl font-bold text-gray-700 mb-3">Обычное предложение:</p>
+<p class="text-2xl text-gray-800 mb-4">I will see you outside school at four o'clock.</p>
+<p class="text-2xl font-bold text-green-700 mb-3">В записке:</p>
+<p class="text-2xl text-green-800">See U outside school at 4.</p>
+</div>
+<div class="bg-blue-50 rounded-2xl p-6">
+<p class="text-2xl font-bold text-gray-700 mb-3">Обычное предложение:</p>
+<p class="text-2xl text-gray-800 mb-4">I will meet you at three o'clock opposite the park.</p>
+<p class="text-2xl font-bold text-green-700 mb-3">В записке:</p>
+<p class="text-2xl text-green-800">Meet U at 3 opposite park.</p>
+</div>
+<div class="bg-blue-50 rounded-2xl p-6">
+<p class="text-2xl font-bold text-gray-700 mb-3">Обычное предложение:</p>
+<p class="text-2xl text-gray-800 mb-4">I can't come to the cinema tonight. I've got lots of homework.</p>
+<p class="text-2xl font-bold text-green-700 mb-3">В записке:</p>
+<p class="text-2xl text-green-800">Can't come to cinema tonight. Got lots of homework.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- NOTE WRITING PRACTICE -->
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-cyan-600 mb-8">📝 Practice: Перепиши как записку!</h2>
+<div id="note-practice"></div>
+</div>
+</div>
+
+<!-- ==================== 7 GAMES ==================== -->
+<div id="tab-games" class="tab-content">
+<h2 class="text-4xl font-black text-center text-yellow-300 mb-3">🎮 7 Игровых активностей</h2>
+<p class="text-2xl text-center text-white mb-8">Прокачай знания о здоровье!</p>
+
+<!-- Game 1: Memory Cards -->
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-cyan-600 mb-4">🃏 Game 1: Memory Cards</h2>
+<p class="text-xl text-center text-gray-500 mb-6">Найди пары: проблема + перевод!</p>
+<div id="memory-game" class="grid grid-cols-4 md:grid-cols-6 gap-4"></div>
+<div class="text-center mt-6">
+<button class="btn-3d" onclick="initMemoryGame()">🔄 Новая игра</button>
+<span class="score-badge ml-4" id="memory-score">Пар: 0/8</span>
+</div>
+</div>
+
+<!-- Game 2: Word Scramble -->
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-green-600 mb-4">🔤 Game 2: Word Scramble</h2>
+<p class="text-xl text-center text-gray-500 mb-6">Расшифруй слово о здоровье!</p>
+<div id="scramble-game" class="text-center"></div>
+</div>
+
+<!-- Game 3: Hangman -->
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-red-600 mb-4">🎨 Game 3: Hangman (Виселица)</h2>
+<p class="text-xl text-center text-gray-500 mb-6">Угадай слово по буквам!</p>
+<div id="hangman-game" class="text-center"></div>
+</div>
+
+<!-- Game 4: Quick Match -->
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-orange-600 mb-4">⚡ Game 4: Быстрый матч с картинками!</h2>
+<p class="text-xl text-center text-gray-500 mb-6">Соедини проблему с картинкой!</p>
+<div id="quickmatch-game" class="text-center"></div>
+</div>
+
+<!-- Game 5: True or False -->
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-teal-600 mb-4">✅❌ Game 5: True or False</h2>
+<p class="text-xl text-center text-gray-500 mb-6">Правда или ложь?</p>
+<div id="truefalse-game" class="text-center"></div>
+</div>
+
+<!-- Game 6: Word Formation Game -->
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-purple-600 mb-4">📚 Game 6: Word Formation Race</h2>
+<p class="text-xl text-center text-gray-500 mb-6">Образуй существительное от глагола!</p>
+<div id="wordformation-game" class="text-center"></div>
+</div>
+
+<!-- Game 7: Spelling Race -->
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-indigo-600 mb-4">🏁 Game 7: Spelling Race</h2>
+<p class="text-xl text-center text-gray-500 mb-6">Напиши слово правильно за 60 секунд!</p>
+<div id="spelling-game" class="text-center"></div>
+</div>
+</div>
+
+<!-- ==================== READING ==================== -->
+<div id="tab-reading" class="tab-content">
+<div class="section-card animate-in">
+<h2 class="text-4xl font-black text-center text-cyan-600 mb-8">📖 Reading — Notes from Sally & Matt</h2>
+
+<!-- Note A -->
+<div class="note-card mb-8">
+<h3 class="text-2xl font-bold text-amber-800 mb-4">📝 Note A — от Sally</h3>
+<p class="text-2xl text-gray-800 mb-3">Hi Matt,</p>
+<p class="text-2xl text-gray-800 mb-3">Out to get lotion from pharmacy – got sunburn! Meet U at reception at 3!</p>
+<p class="text-2xl text-gray-800">Sally</p>
+</div>
+
+<!-- Note B -->
+<div class="note-card mb-8">
+<h3 class="text-2xl font-bold text-amber-800 mb-4">📝 Note B — от Matt</h3>
+<p class="text-2xl text-gray-800 mb-3">Sally,</p>
+<p class="text-2xl text-gray-800 mb-3">Can't B there at 3. Will B at beach with family 'til 4. What about 5 at pool? Hope sunburn better – stay out of sun!</p>
+<p class="text-2xl text-gray-800">Matt</p>
+<p class="text-2xl text-gray-800 mt-3">P.S. Won't B late!</p>
+</div>
+</div>
+
+<!-- Reading Comprehension -->
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-cyan-600 mb-8">📖 Reading Comprehension</h2>
+<div id="reading-quiz"></div>
+</div>
+</div>
+
+<!-- ==================== EXTRA TASKS ==================== -->
+<div id="tab-extra" class="tab-content">
+<div class="section-card animate-in">
+<h2 class="text-4xl font-black text-center text-yellow-300 mb-8">⭐ Extra Tasks</h2>
+
+<!-- Extra 1: Dialogue -->
+<div class="bg-white rounded-3xl p-8 mb-8 shadow-lg">
+<h3 class="text-2xl font-black text-cyan-700 mb-6">💬 Extra 1: Составь диалог о здоровье</h3>
+<div class="bg-cyan-50 rounded-2xl p-6">
+<p class="text-xl font-bold text-cyan-700 mb-4">Используй: What's wrong with...? / He/She should...</p>
+<p class="text-xl text-gray-700 mt-3"><strong>A:</strong> What's wrong with Mary?</p>
+<p class="text-xl text-gray-700"><strong>B:</strong> She's got a headache.</p>
+<p class="text-xl text-gray-700"><strong>A:</strong> She should take an aspirin.</p>
+<p class="text-xl text-gray-700"><strong>B:</strong> Yes, that's a good idea!</p>
+</div>
+</div>
+
+<!-- Extra 2: Write notes -->
+<div class="bg-white rounded-3xl p-8 mb-8 shadow-lg">
+<h3 class="text-2xl font-black text-cyan-700 mb-6">📝 Extra 2: Напиши записку другу</h3>
+<p class="text-xl text-gray-600 mb-6">Ты не можешь прийти на встречу. Напиши записку (10-15 слов).</p>
+<div class="bg-amber-50 rounded-2xl p-6 border-3 border-amber-300">
+<p class="text-xl font-bold text-amber-700 mb-4">Пример:</p>
+<p class="text-xl text-gray-700 mt-3">Hi Tom,<br>Can't meet U at 4. Got temperature. Will B free at 6. Meet U then?<br>Alex</p>
+</div>
+</div>
+
+<!-- Extra 3: Word Formation — С АВТОПРОВЕРКОЙ -->
+<div class="bg-white rounded-3xl p-8 shadow-lg">
+<h3 class="text-2xl font-black text-cyan-700 mb-6">📚 Extra 3: Образуй существительные</h3>
+<p class="text-xl text-gray-600 mb-6">Напиши существительное от глагола. Система проверит автоматически! ✅</p>
+<div id="auto-check-extra3" class="space-y-6"></div>
+<div class="mt-6 text-center">
+<button class="btn-3d" onclick="resetAutoCheck()">🔄 Сбросить все</button>
+<span class="score-badge ml-4" id="auto-check-score">Правильно: 0/8</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ==================== HOMEWORK ==================== -->
+<div id="tab-homework" class="tab-content">
+<div class="section-card animate-in">
+<h2 class="text-4xl font-black text-center text-cyan-600 mb-4">📝 Домашнее задание</h2>
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/103fb483f-fe1c-49f8-ace3-1489e8739954.png" class="w-64 mx-auto mb-8 rounded-2xl">
+
+<!-- Level 1 -->
+<div class="bg-gradient-to-r from-green-50 to-green-100 rounded-3xl p-8 mb-8 shadow-lg border-l-8 border-green-500">
+<div class="flex items-center gap-4 mb-6">
+<span class="text-6xl">⭐</span>
+<h3 class="text-3xl font-black text-green-700">Level 1 — Basic</h3>
+</div>
+<div class="space-y-4 text-xl text-gray-700">
+<p><strong>1.</strong> Выучи 10 новых слов о здоровье с переводом.</p>
+<p><strong>2.</strong> Напиши 5 предложений с "I've got..." (например: I've got a headache).</p>
+<p><strong>3.</strong> Напиши 5 советов с "He/She should..." (например: She should see a doctor).</p>
+<p><strong>4.</strong> Образуй 5 существительных от глаголов с -tion/-sion.</p>
+</div>
+</div>
+
+<!-- Level 2 -->
+<div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-3xl p-8 mb-8 shadow-lg border-l-8 border-blue-500">
+<div class="flex items-center gap-4 mb-6">
+<span class="text-6xl">⭐⭐</span>
+<h3 class="text-3xl font-black text-blue-700">Level 2 — Intermediate</h3>
+</div>
+<div class="space-y-4 text-xl text-gray-700">
+<p><strong>1.</strong> Составь диалог (8-10 реплик) между двумя друзьями о проблемах со здоровьем.</p>
+<p><strong>2.</strong> Напиши 3 короткие записки другу, используя сокращения.</p>
+<p><strong>3.</strong> Перепиши 5 полных предложений в форме записки (опусти местоимения, артикли, глаголы).</p>
+<p><strong>4.</strong> Создай постер "Health Advice" с картинками и советами на английском.</p>
+</div>
+</div>
+
+<!-- Level 3 -->
+<div class="bg-gradient-to-r from-purple-50 to-purple-100 rounded-3xl p-8 shadow-lg border-l-8 border-purple-500">
+<div class="flex items-center gap-4 mb-6">
+<span class="text-6xl">⭐⭐⭐</span>
+<h3 class="text-3xl font-black text-purple-700">Level 3 — Advanced</h3>
+</div>
+<div class="space-y-4 text-xl text-gray-700">
+<p><strong>1.</strong> Напиши сочинение (10-12 предложений) "A Day at the Holiday Camp" с описанием проблем со здоровьем и решений.</p>
+<p><strong>2.</strong> Подготовь презентацию (5 слайдов) о здоровом образе жизни. Используй word formation с -tion/-sion.</p>
+<p><strong>3.</strong> Напиши серию из 4 записок между друзьями на каникулах. Используй все изученные сокращения.</p>
+<p><strong>4.</strong> Создай мини-словарь из 20 слов с суффиксами -tion/-sion с переводами.</p>
+<p><strong>5.</strong> Запиши видео (1-2 минуты) на английском, рассказывая о том, что делать при разных проблемах со здоровьем.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- SCORE TRACKER -->
+<div class="fixed bottom-4 right-4 z-50">
+<div class="bg-white/95 rounded-2xl p-6 shadow-2xl backdrop-blur-sm">
+<p class="text-lg font-bold text-gray-500">Общий счёт:</p>
+<p class="text-4xl font-black text-cyan-600" id="total-score">0</p>
+<p class="text-sm text-gray-400">очков</p>
+</div>
+</div>
+
+</div>
+
+<script>
+// ==================== GLOBAL STATE ====================
+let totalScore = 0;
+function addScore(points) {
+totalScore += points;
+document.getElementById('total-score').textContent = totalScore;
+const badge = document.getElementById('total-score');
+badge.classList.add('bounce');
+setTimeout(() => badge.classList.remove('bounce'), 600);
+}
+
+// ==================== TAB NAVIGATION ====================
+function showTab(tabId) {
+document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+document.getElementById('tab-' + tabId).classList.add('active');
+event.target.classList.add('active');
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ==================== VOCAB QUIZ ====================
+const vocabQuizData = [
+{ q: "🤒 У девочки голова болит, она держит руку у лба", options: ["headache", "toothache", "stomachache", "temperature"], correct: 0 },
+{ q: "😣 Мальчик держится за щеку — болит зуб", options: ["sunburn", "toothache", "headache", "temperature"], correct: 1 },
+{ q: "😖 Девочка держится за живот", options: ["headache", "temperature", "stomachache", "sunburn"], correct: 2 },
+{ q: "🌡️ Мальчик в постели с градусником, красные щёки", options: ["temperature", "sunburn", "headache", "toothache"], correct: 0 },
+{ q: "🔴 У девочки красные руки и ноги от солнца", options: ["stomachache", "headache", "temperature", "sunburn"], correct: 3 }
+];
+
+function initVocabQuiz() {
+const container = document.getElementById('vocab-quiz');
+let html = '';
+vocabQuizData.forEach((item, idx) => {
+html += `<div class="bg-white rounded-2xl p-6 mb-6 shadow" id="vq-${idx}">
+<p class="text-2xl font-bold text-gray-800 mb-4">${idx + 1}. ${item.q}</p>
+<div class="grid grid-cols-2 gap-3">`;
+item.options.forEach((opt, oi) => {
+html += `<div class="quiz-option" onclick="checkVocabQuiz(${idx}, ${oi}, ${item.correct})">${opt}</div>`;
+});
+html += `</div><div class="mt-3 hidden" id="vq-result-${idx}"></div></div>`;
+});
+container.innerHTML = html;
+}
+
+function checkVocabQuiz(idx, selected, correct) {
+const container = document.getElementById('vq-' + idx);
+const options = container.querySelectorAll('.quiz-option');
+options.forEach(o => o.style.pointerEvents = 'none');
+if (selected === correct) {
+options[selected].classList.add('correct-answer');
+document.getElementById('vq-result-' + idx).innerHTML = '<p class="text-green-600 font-bold text-2xl">✅ Правильно!</p>';
+addScore(10);
+} else {
+options[selected].classList.add('wrong-answer');
+options[correct].classList.add('correct-answer');
+document.getElementById('vq-result-' + idx).innerHTML = '<p class="text-red-600 font-bold text-2xl">❌ Неправильно.</p>';
+}
+document.getElementById('vq-result-' + idx).classList.remove('hidden');
+}
+
+// ==================== ADVICE QUIZ ====================
+const adviceQuizData = [
+{ q: "У Dennis болит зуб. Что ему нужно сделать?", options: ["see a dentist", "take an aspirin", "put lotion on", "see a doctor"], correct: 0 },
+{ q: "У Mary солнечный ожог. Что ей нужно сделать?", options: ["see a dentist", "put lotion on", "take an aspirin", "see a doctor"], correct: 1 },
+{ q: "У Sam температура. Что ему нужно сделать?", options: ["see a dentist", "put lotion on", "take an aspirin", "see a doctor"], correct: 2 },
+{ q: "У Kathy болит живот. Что ей нужно сделать?", options: ["see a doctor", "put lotion on", "take an aspirin", "see a dentist"], correct: 0 }
+];
+
+function initAdviceQuiz() {
+const container = document.getElementById('advice-quiz');
+let html = '';
+adviceQuizData.forEach((item, idx) => {
+html += `<div class="bg-white rounded-2xl p-6 mb-6 shadow" id="aq-${idx}">
+<p class="text-2xl font-bold text-gray-800 mb-4">${idx + 1}. ${item.q}</p>
+<div class="grid grid-cols-2 gap-3">`;
+item.options.forEach((opt, oi) => {
+html += `<div class="quiz-option" onclick="checkAdviceQuiz(${idx}, ${oi}, ${item.correct})">${opt}</div>`;
+});
+html += `</div><div class="mt-3 hidden" id="aq-result-${idx}"></div></div>`;
+});
+container.innerHTML = html;
+}
+
+function checkAdviceQuiz(idx, selected, correct) {
+const container = document.getElementById('aq-' + idx);
+const options = container.querySelectorAll('.quiz-option');
+options.forEach(o => o.style.pointerEvents = 'none');
+if (selected === correct) {
+options[selected].classList.add('correct-answer');
+document.getElementById('aq-result-' + idx).innerHTML = '<p class="text-green-600 font-bold text-2xl">✅ Правильно!</p>';
+addScore(10);
+} else {
+options[selected].classList.add('wrong-answer');
+options[correct].classList.add('correct-answer');
+document.getElementById('aq-result-' + idx).innerHTML = '<p class="text-red-600 font-bold text-2xl">❌ Неправильно.</p>';
+}
+document.getElementById('aq-result-' + idx).classList.remove('hidden');
+}
+
+// ==================== WORD FORMATION PRACTICE ====================
+const wfPracticeData = [
+{ q: "celebrate + -tion = ?", answer: "celebration", hint: "празднование" },
+{ q: "attract + -ion = ?", answer: "attraction", hint: "достопримечательность" },
+{ q: "educate + -ion = ?", answer: "education", hint: "образование" },
+{ q: "discuss + -ion = ?", answer: "discussion", hint: "обсуждение" },
+{ q: "invite + -ation = ?", answer: "invitation", hint: "приглашение" },
+{ q: "inform + -ation = ?", answer: "information", hint: "информация" }
+];
+
+function initWFPractice() {
+const container = document.getElementById('wf-practice');
+let html = '';
+wfPracticeData.forEach((item, idx) => {
+html += `<div class="bg-white rounded-2xl p-6 mb-6 shadow" id="wf-${idx}">
+<p class="text-2xl font-bold text-gray-800 mb-3">${idx + 1}. ${item.q}</p>
+<p class="text-lg text-blue-500 mb-4">💡 ${item.hint}</p>
+<div class="flex items-center gap-4">
+<input type="text" class="fill-input" id="wf-input-${idx}" placeholder="...">
+<button class="btn-3d" onclick="checkWFPractice(${idx}, '${item.answer}')">Проверить</button>
+</div>
+<div id="wf-result-${idx}" class="mt-3"></div>
+</div>`;
+});
+container.innerHTML = html;
+}
+
+function checkWFPractice(idx, answer) {
+const input = document.getElementById('wf-input-' + idx).value.trim().toLowerCase();
+if (input === answer.toLowerCase()) {
+document.getElementById('wf-result-' + idx).innerHTML = '<p class="text-2xl text-green-600 font-bold">✅ Отлично!</p>';
+addScore(10);
+} else {
+document.getElementById('wf-result-' + idx).innerHTML = `<p class="text-2xl text-red-600 font-bold">❌ Правильный ответ: <strong>${answer}</strong></p>`;
+}
+}
+
+// ==================== WORD FORMATION MATCH ====================
+const wfMatchData = [
+{ verb: 'celebrate', noun: 'celebration' },
+{ verb: 'attract', noun: 'attraction' },
+{ verb: 'educate', noun: 'education' },
+{ verb: 'discuss', noun: 'discussion' },
+{ verb: 'invite', noun: 'invitation' }
+];
+let wfMatchSelected = null;
+
+function initWFMatch() {
+const verbs = [...wfMatchData].sort(() => Math.random() - 0.5);
+const nouns = [...wfMatchData].sort(() => Math.random() - 0.5);
+let html = `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">`;
+html += `<div><p class="text-2xl font-bold text-cyan-700 mb-4">Глаголы</p>`;
+verbs.forEach((v, i) => {
+html += `<div class="quiz-option text-center mb-3 text-2xl" id="wf-verb-${i}" onclick="selectWFMatch('verb', ${i}, '${v.verb}')">${v.verb}</div>`;
+});
+html += `</div>`;
+html += `<div><p class="text-2xl font-bold text-purple-700 mb-4">Существительные</p>`;
+nouns.forEach((n, i) => {
+html += `<div class="quiz-option text-center mb-3 text-2xl" id="wf-noun-${i}" onclick="selectWFMatch('noun', ${i}, '${n.noun}')">${n.noun}</div>`;
+});
+html += `</div></div>`;
+html += `<p class="text-2xl font-bold mt-6 text-center" id="wf-match-score">Найдено: 0/${wfMatchData.length}</p>`;
+document.getElementById('wf-match').innerHTML = html;
+}
+
+function selectWFMatch(type, idx, value) {
+if (!wfMatchSelected) {
+wfMatchSelected = { type, idx, value };
+document.getElementById(`wf-${type}-${idx}`).classList.add('selected');
+} else {
+if (wfMatchSelected.type === type) {
+document.getElementById(`wf-${wfMatchSelected.type}-${wfMatchSelected.idx}`).classList.remove('selected');
+wfMatchSelected = { type, idx, value };
+document.getElementById(`wf-${type}-${idx}`).classList.add('selected');
+return;
+}
+const verbVal = type === 'verb' ? value : wfMatchSelected.value;
+const nounVal = type === 'noun' ? value : wfMatchSelected.value;
+const isMatch = wfMatchData.some(d => d.verb === verbVal && d.noun === nounVal);
+const vIdx = wfMatchData.findIndex(d => d.verb === verbVal);
+const nIdx = wfMatchData.findIndex(d => d.noun === nounVal);
+if (isMatch) {
+document.getElementById(`wf-verb-${vIdx}`).classList.add('correct-answer');
+document.getElementById(`wf-noun-${nIdx}`).classList.add('correct-answer');
+addScore(10);
+} else {
+document.getElementById(`wf-${type}-${idx}`).classList.add('wrong-answer');
+document.getElementById(`wf-${wfMatchSelected.type}-${wfMatchSelected.idx}`).classList.add('wrong-answer');
+setTimeout(() => {
+document.getElementById(`wf-verb-${vIdx}`).classList.remove('selected', 'wrong-answer');
+document.getElementById(`wf-noun-${nIdx}`).classList.remove('selected', 'wrong-answer');
+}, 500);
+}
+document.getElementById(`wf-${wfMatchSelected.type}-${wfMatchSelected.idx}`).classList.remove('selected');
+wfMatchSelected = null;
+}
+}
+
+// ==================== NOTE WRITING PRACTICE ====================
+const notePracticeData = [
+{ q: "I can't come to the cinema tonight. I've got lots of homework.", answer: "Can't come to cinema tonight. Got lots of homework." },
+{ q: "I am at Stacy's house. I will be back in an hour.", answer: "At Stacy's house. B back in an hour." },
+{ q: "I will see you outside school at four o'clock.", answer: "See U outside school at 4." },
+{ q: "I can't be there at 3. I will be at the beach with family until 4.", answer: "Can't B there at 3. B at beach with family 'til 4." }
+];
+
+function initNotePractice() {
+const container = document.getElementById('note-practice');
+let html = '';
+notePracticeData.forEach((item, idx) => {
+html += `<div class="bg-white rounded-2xl p-6 mb-6 shadow" id="np-${idx}">
+<p class="text-2xl font-bold text-gray-800 mb-3">${idx + 1}. Перепиши как записку:</p>
+<p class="text-xl text-gray-600 mb-4 italic">"${item.q}"</p>
+<div class="flex items-center gap-4">
+<input type="text" class="fill-input w-full" id="np-input-${idx}" placeholder="Напиши как записку...">
+<button class="btn-3d" onclick="checkNotePractice(${idx}, '${item.answer.replace(/'/g, "\\'")}')">Проверить</button>
+</div>
+<div id="np-result-${idx}" class="mt-3"></div>
+</div>`;
+});
+container.innerHTML = html;
+}
+
+function checkNotePractice(idx, answer) {
+const input = document.getElementById('np-input-' + idx).value.trim();
+const keyWords = answer.toLowerCase().split(' ').filter(w => w.length > 2);
+const matchCount = keyWords.filter(w => input.toLowerCase().includes(w)).length;
+if (matchCount >= keyWords.length * 0.6) {
+document.getElementById('np-result-' + idx).innerHTML = `<p class="text-2xl text-green-600 font-bold">✅ Хорошо!</p><p class="text-xl text-gray-500">Образец: ${answer}</p>`;
+addScore(10);
+} else {
+document.getElementById('np-result-' + idx).innerHTML = `<p class="text-2xl text-red-600 font-bold">❌ Попробуй ещё! Подсказка: ${answer}</p>`;
+}
+}
+
+// ==================== MEMORY GAME ====================
+const memoryWords = [
+{ en: 'headache', ru: 'головная боль' },
+{ en: 'toothache', ru: 'зубная боль' },
+{ en: 'stomachache', ru: 'боль в животе' },
+{ en: 'temperature', ru: 'температура' },
+{ en: 'sunburn', ru: 'солнечный ожог' },
+{ en: 'dentist', ru: 'стоматолог' },
+{ en: 'aspirin', ru: 'аспирин' },
+{ en: 'lotion', ru: 'лосьон' }
+];
+let memoryCards = [];
+let flippedCards = [];
+let matchedPairs = 0;
+
+function initMemoryGame() {
+matchedPairs = 0;
+flippedCards = [];
+document.getElementById('memory-score').textContent = 'Пар: 0/' + memoryWords.length;
+memoryCards = [];
+memoryWords.forEach((w, i) => {
+memoryCards.push({ id: i * 2, pairId: i, text: w.en, type: 'en' });
+memoryCards.push({ id: i * 2 + 1, pairId: i, text: w.ru, type: 'ru' });
+});
+memoryCards.sort(() => Math.random() - 0.5);
+const container = document.getElementById('memory-game');
+container.innerHTML = memoryCards.map(c => `
+<div class="game-card bg-gradient-to-br from-cyan-400 to-blue-500 text-white rounded-2xl p-6 text-center font-bold text-2xl shadow-lg select-none" id="mc-${c.id}" data-pair="${c.pairId}" onclick="flipMemoryCard(${c.id})">
+<span id="mc-text-${c.id}" class="hidden">${c.text}</span>
+<span id="mc-icon-${c.id}">❓</span>
+</div>
+`).join('');
+}
+
+function flipMemoryCard(id) {
+const card = document.getElementById('mc-' + id);
+if (card.classList.contains('flipped') || card.classList.contains('matched') || flippedCards.length >= 2) return;
+card.classList.add('flipped');
+card.style.background = 'linear-gradient(135deg, #f093fb, #f5576c)';
+document.getElementById('mc-icon-' + id).classList.add('hidden');
+document.getElementById('mc-text-' + id).classList.remove('hidden');
+flippedCards.push(id);
+if (flippedCards.length === 2) {
+const c1 = document.getElementById('mc-' + flippedCards[0]);
+const c2 = document.getElementById('mc-' + flippedCards[1]);
+if (c1.dataset.pair === c2.dataset.pair) {
+c1.classList.add('matched');
+c2.classList.add('matched');
+matchedPairs++;
+document.getElementById('memory-score').textContent = `Пар: ${matchedPairs}/${memoryWords.length}`;
+addScore(15);
+if (matchedPairs === memoryWords.length) setTimeout(() => alert('🎉 Все пары найдены!'), 300);
+flippedCards = [];
+} else {
+setTimeout(() => {
+c1.classList.remove('flipped');
+c2.classList.remove('flipped');
+c1.style.background = 'linear-gradient(135deg, #06b6d4, #0ea5e9)';
+c2.style.background = 'linear-gradient(135deg, #06b6d4, #0ea5e9)';
+document.getElementById('mc-icon-' + flippedCards[0]).classList.remove('hidden');
+document.getElementById('mc-text-' + flippedCards[0]).classList.add('hidden');
+document.getElementById('mc-icon-' + flippedCards[1]).classList.remove('hidden');
+document.getElementById('mc-text-' + flippedCards[1]).classList.add('hidden');
+flippedCards = [];
+}, 1000);
+}
+}
+}
+
+// ==================== WORD SCRAMBLE ====================
+const scrambleWords = [
+{ word: 'headache', hint: '🤒 Головная боль' },
+{ word: 'toothache', hint: '😣 Зубная боль' },
+{ word: 'sunburn', hint: '🔴 Солнечный ожог' },
+{ word: 'aspirin', hint: '💊 Аспирин' },
+{ word: 'dentist', hint: '👨‍⚕️ Стоматолог' },
+{ word: 'lotion', hint: '🧴 Лосьон' },
+{ word: 'temperature', hint: '🌡️ Температура' }
+];
+let scrambleIdx = 0;
+
+function initScrambleGame() {
+scrambleIdx = 0;
+showScrambleWord();
+}
+
+function showScrambleWord() {
+if (scrambleIdx >= scrambleWords.length) {
+document.getElementById('scramble-game').innerHTML = '<p class="text-4xl font-black text-green-600">🎉 Все слова разгаданы!</p>';
+return;
+}
+const w = scrambleWords[scrambleIdx];
+const scrambled = w.word.split('').sort(() => Math.random() - 0.5).join(' ');
+document.getElementById('scramble-game').innerHTML = `
+<p class="text-3xl mb-3">${w.hint}</p>
+<p class="text-5xl font-mono font-black text-cyan-600 mb-6 tracking-widest">${scrambled}</p>
+<div class="flex items-center justify-center gap-4">
+<input type="text" id="scramble-input" class="fill-input text-3xl" placeholder="Введи слово..." onkeypress="if(event.key==='Enter')checkScramble()">
+<button class="btn-3d" onclick="checkScramble()">Проверить</button>
+</div>
+<p class="text-xl text-gray-400 mt-6">Слово ${scrambleIdx + 1} из ${scrambleWords.length}</p>
+<div id="scramble-result"></div>
+`;
+document.getElementById('scramble-input').focus();
+}
+
+function checkScramble() {
+const input = document.getElementById('scramble-input').value.trim().toLowerCase();
+if (input === scrambleWords[scrambleIdx].word) {
+document.getElementById('scramble-result').innerHTML = '<p class="text-3xl text-green-600 font-bold mt-3">✅ Правильно!</p>';
+addScore(10);
+scrambleIdx++;
+setTimeout(showScrambleWord, 1000);
+} else {
+document.getElementById('scramble-result').innerHTML = '<p class="text-3xl text-red-600 font-bold mt-3">❌ Попробуй ещё!</p>';
+}
+}
+
+// ==================== HANGMAN ====================
+const hangmanWords = [
+{ word: 'headache', ru: 'головная боль' },
+{ word: 'toothache', ru: 'зубная боль' },
+{ word: 'sunburn', ru: 'солнечный ожог' },
+{ word: 'aspirin', ru: 'аспирин' },
+{ word: 'dentist', ru: 'стоматолог' },
+{ word: 'lotion', ru: 'лосьон' },
+{ word: 'temperature', ru: 'температура' },
+{ word: 'medicine', ru: 'лекарство' },
+{ word: 'pharmacy', ru: 'аптека' }
+];
+let hangmanWord = '';
+let hangmanWordRu = '';
+let hangmanGuessed = [];
+let hangmanErrors = 0;
+const maxErrors = 6;
+
+function initHangman() {
+const pick = hangmanWords[Math.floor(Math.random() * hangmanWords.length)];
+hangmanWord = pick.word;
+hangmanWordRu = pick.ru;
+hangmanGuessed = [];
+hangmanErrors = 0;
+renderHangman();
+}
+
+function renderHangman() {
+const display = hangmanWord.split('').map(l => hangmanGuessed.includes(l) ? l : '_').join(' ');
+const isWin = !display.includes('_');
+const isLose = hangmanErrors >= maxErrors;
+let html = `
+<div class="mb-3"><p class="text-3xl font-bold text-blue-600">🇷🇺 Перевод: <strong>${hangmanWordRu}</strong></p></div>
+<div class="mb-6"><div class="text-7xl font-mono font-black text-cyan-600 tracking-widest">${display}</div></div>
+<div class="text-3xl font-bold text-red-600 mb-6">❌ Ошибки: ${hangmanErrors}/${maxErrors}</div>
+${hangmanErrors > 0 ? `<div class="text-5xl mb-6">${'🔴'.repeat(hangmanErrors)}${'⚪'.repeat(maxErrors - hangmanErrors)}</div>` : ''}
+`;
+if (isWin) {
+html += `<p class="text-4xl font-black text-green-600 mb-6">🎉 Слово: <strong>${hangmanWord}</strong>!</p>`;
+addScore(20);
+} else if (isLose) {
+html += `<p class="text-4xl font-black text-red-600 mb-6">😔 Слово: <strong>${hangmanWord}</strong> (${hangmanWordRu})</p>`;
+} else {
+html += `<div class="flex flex-wrap justify-center gap-3 mb-6">`;
+'abcdefghijklmnopqrstuvwxyz'.split('').forEach(l => {
+const used = hangmanGuessed.includes(l);
+const colorClass = used ? (hangmanWord.includes(l) ? 'bg-green-500' : 'bg-red-500') : 'bg-cyan-500';
+html += `<button class="w-14 h-14 rounded-xl ${colorClass} text-white font-bold text-2xl ${used ? 'opacity-50 cursor-not-allowed' : 'hover:scale-110'}" ${used ? 'disabled' : ''} onclick="guessHangman('${l}')">${l}</button>`;
+});
+html += `</div>`;
+}
+if (isWin || isLose) html += `<button class="btn-3d mt-6" onclick="initHangman()">🔄 Новое слово</button>`;
+document.getElementById('hangman-game').innerHTML = html;
+}
+
+function guessHangman(letter) {
+if (hangmanGuessed.includes(letter)) return;
+hangmanGuessed.push(letter);
+if (!hangmanWord.includes(letter)) hangmanErrors++;
+renderHangman();
+}
+
+// ==================== QUICK MATCH ====================
+const quickMatchPairs = [
+{ word: 'headache', ru: 'головная боль', img: 'https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1cec35d59-b74e-4c84-ad99-ab52c55de1cb.png' },
+{ word: 'toothache', ru: 'зубная боль', img: 'https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1db4e62a3-beec-4473-8e87-fe3c811838ea.png' },
+{ word: 'stomachache', ru: 'боль в животе', img: 'https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1b674eb56-4050-43db-ac1b-9f3373285ce4.png' },
+{ word: 'temperature', ru: 'температура', img: 'https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/19dea71e9-9bac-4ddc-ba14-e5c508cd523a.png' },
+{ word: 'sunburn', ru: 'солнечный ожог', img: 'https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/189efef13-830c-47fb-adef-6a7d33521782.png' }
+];
+let quickMatchSelected = null;
+let quickMatchScore = 0;
+
+function initQuickMatch() {
+quickMatchSelected = null;
+quickMatchScore = 0;
+const words = [...quickMatchPairs].sort(() => Math.random() - 0.5);
+const images = [...quickMatchPairs].sort(() => Math.random() - 0.5);
+let html = `<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">`;
+html += `<div><p class="text-2xl font-bold text-cyan-700 mb-4 text-center">📝 Слова</p>`;
+words.forEach((p, i) => {
+html += `<div class="quiz-option text-center mb-3 text-2xl font-bold" id="qm-w-${i}" onclick="selectQM('word', ${i}, '${p.word}')">${p.word}<br><span class="text-lg text-gray-500 font-normal">${p.ru}</span></div>`;
+});
+html += `</div>`;
+html += `<div><p class="text-2xl font-bold text-blue-700 mb-4 text-center">🖼️ Картинки</p>`;
+images.forEach((p, i) => {
+html += `<div class="quiz-option text-center mb-4 p-2" id="qm-e-${i}" onclick="selectQM('emoji', ${i}, '${p.word}')"><img src="${p.img}" class="quick-match-img mx-auto" alt="${p.word}"></div>`;
+});
+html += `</div></div>`;
+html += `<p class="text-2xl font-bold text-center" id="qm-score">Счёт: 0/${quickMatchPairs.length}</p>`;
+document.getElementById('quickmatch-game').innerHTML = html;
+}
+
+function selectQM(type, idx, word) {
+if (!quickMatchSelected) {
+quickMatchSelected = { type, idx, word };
+document.getElementById(`qm-${type === 'word' ? 'w' : 'e'}-${idx}`).classList.add('selected');
+} else {
+if (quickMatchSelected.type === type) {
+document.getElementById(`qm-${type === 'word' ? 'w' : 'e'}-${quickMatchSelected.idx}`).classList.remove('selected');
+quickMatchSelected = { type, idx, word };
+document.getElementById(`qm-${type === 'word' ? 'w' : 'e'}-${idx}`).classList.add('selected');
+return;
+}
+const isMatch = quickMatchSelected.word === word;
+const wIdx = type === 'word' ? idx : quickMatchSelected.idx;
+const eIdx = type === 'emoji' ? idx : quickMatchSelected.idx;
+if (isMatch) {
+document.getElementById(`qm-w-${wIdx}`).classList.add('correct-answer');
+document.getElementById(`qm-e-${eIdx}`).classList.add('correct-answer');
+document.getElementById(`qm-w-${wIdx}`).style.pointerEvents = 'none';
+document.getElementById(`qm-e-${eIdx}`).style.pointerEvents = 'none';
+quickMatchScore++;
+addScore(10);
+} else {
+document.getElementById(`qm-w-${wIdx}`).classList.add('wrong-answer');
+document.getElementById(`qm-e-${eIdx}`).classList.add('wrong-answer');
+setTimeout(() => {
+document.getElementById(`qm-w-${wIdx}`).classList.remove('selected', 'wrong-answer');
+document.getElementById(`qm-e-${eIdx}`).classList.remove('selected', 'wrong-answer');
+}, 500);
+}
+document.getElementById(`qm-${quickMatchSelected.type === 'word' ? 'w' : 'e'}-${quickMatchSelected.idx}`).classList.remove('selected');
+quickMatchSelected = null;
+document.getElementById('qm-score').textContent = `Счёт: ${quickMatchScore}/${quickMatchPairs.length}`;
+if (quickMatchScore === quickMatchPairs.length) setTimeout(() => alert('🎉 Все пары найдены!'), 300);
+}
+}
+
+// ==================== TRUE OR FALSE ====================
+const trueFalseData = [
+{ statement: "A headache is when your stomach hurts.", answer: false },
+{ statement: "A toothache means your tooth hurts.", answer: true },
+{ statement: "If you have sunburn, you should put lotion on.", answer: true },
+{ statement: "A temperature means you feel very cold.", answer: false },
+{ statement: "If you have a toothache, you should see a dentist.", answer: true },
+{ statement: "An aspirin is a type of food.", answer: false },
+{ statement: "A sunburn is caused by too much sun.", answer: true },
+{ statement: "If you have a stomachache, you should see a dentist.", answer: false }
+];
+let tfIdx = 0;
+
+function initTrueFalse() {
+tfIdx = 0;
+showTFQuestion();
+}
+
+function showTFQuestion() {
+if (tfIdx >= trueFalseData.length) {
+document.getElementById('truefalse-game').innerHTML = '<p class="text-4xl font-black text-green-600">🎉 Все вопросы пройдены!</p>';
+return;
+}
+const q = trueFalseData[tfIdx];
+document.getElementById('truefalse-game').innerHTML = `
+<p class="text-2xl text-gray-500 mb-6">Вопрос ${tfIdx + 1} из ${trueFalseData.length}</p>
+<p class="text-3xl font-bold text-gray-800 mb-8">${q.statement}</p>
+<div class="flex justify-center gap-8">
+<button class="btn-3d btn-success text-3xl px-10 py-6" onclick="checkTF(${q.answer}, true)">✅ True</button>
+<button class="btn-3d btn-danger text-3xl px-10 py-6" onclick="checkTF(${q.answer}, false)">❌ False</button>
+</div>
+<div id="tf-result" class="mt-6"></div>
+`;
+}
+
+function checkTF(correct, selected) {
+if (selected === correct) {
+document.getElementById('tf-result').innerHTML = '<p class="text-3xl font-black text-green-600">✅ Правильно!</p>';
+addScore(10);
+} else {
+document.getElementById('tf-result').innerHTML = `<p class="text-3xl font-black text-red-600">❌ Правильный ответ: ${correct ? 'True' : 'False'}</p>`;
+}
+tfIdx++;
+setTimeout(showTFQuestion, 1200);
+}
+
+// ==================== WORD FORMATION RACE ====================
+const wfRaceWords = [
+{ verb: 'celebrate', answer: 'celebration', hint: 'празднование' },
+{ verb: 'attract', answer: 'attraction', hint: 'достопримечательность' },
+{ verb: 'educate', answer: 'education', hint: 'образование' },
+{ verb: 'discuss', answer: 'discussion', hint: 'обсуждение' },
+{ verb: 'invite', answer: 'invitation', hint: 'приглашение' },
+{ verb: 'inform', answer: 'information', hint: 'информация' },
+{ verb: 'solve', answer: 'solution', hint: 'решение' }
+];
+let wfRaceIdx = 0;
+
+function initWordFormationRace() {
+wfRaceIdx = 0;
+showWFWord();
+}
+
+function showWFWord() {
+if (wfRaceIdx >= wfRaceWords.length) {
+document.getElementById('wordformation-game').innerHTML = '<p class="text-4xl font-black text-green-600">🎉 Все слова пройдены!</p>';
+return;
+}
+const w = wfRaceWords[wfRaceIdx];
+document.getElementById('wordformation-game').innerHTML = `
+<p class="text-2xl text-gray-500 mb-3">Слово ${wfRaceIdx + 1} из ${wfRaceWords.length}</p>
+<p class="text-4xl font-black text-cyan-600 mb-3">${w.verb} + ?</p>
+<p class="text-xl text-gray-500 mb-6">💡 ${w.hint}</p>
+<input type="text" id="wf-race-input" class="fill-input text-3xl" placeholder="..." onkeypress="if(event.key==='Enter')checkWFWord()">
+<button class="btn-3d ml-4" onclick="checkWFWord()">Проверить</button>
+<p id="wf-race-result"></p>
+`;
+document.getElementById('wf-race-input').focus();
+}
+
+function checkWFWord() {
+const input = document.getElementById('wf-race-input').value.trim().toLowerCase();
+if (input === wfRaceWords[wfRaceIdx].answer) {
+document.getElementById('wf-race-result').innerHTML = '<p class="text-3xl text-green-600 font-bold">✅ Правильно!</p>';
+addScore(10);
+wfRaceIdx++;
+setTimeout(showWFWord, 1000);
+} else {
+document.getElementById('wf-race-result').innerHTML = `<p class="text-3xl text-red-600 font-bold">❌ Правильный ответ: ${wfRaceWords[wfRaceIdx].answer}</p>`;
+wfRaceIdx++;
+setTimeout(showWFWord, 1500);
+}
+}
+
+// ==================== SPELLING RACE ====================
+const spellingWords = ['headache', 'toothache', 'stomachache', 'temperature', 'sunburn', 'aspirin', 'dentist', 'medicine', 'pharmacy', 'lotion'];
+let spellingIdx = 0;
+let spellingTimer = null;
+let spellingTime = 60;
+
+function initSpellingRace() {
+spellingIdx = 0;
+spellingTime = 60;
+if (spellingTimer) clearInterval(spellingTimer);
+showSpellingWord();
+}
+
+function showSpellingWord() {
+if (spellingIdx >= spellingWords.length) {
+clearInterval(spellingTimer);
+document.getElementById('spelling-game').innerHTML = '<p class="text-4xl font-black text-green-600">🎉 Все слова написаны!</p>';
+return;
+}
+const w = spellingWords[spellingIdx];
+document.getElementById('spelling-game').innerHTML = `
+<p class="text-2xl text-gray-500 mb-3">Слово ${spellingIdx + 1} из ${spellingWords.length}</p>
+<p class="text-4xl font-black text-cyan-600 mb-3">${w}</p>
+<p class="text-xl text-gray-400 mb-6">Напиши это слово!</p>
+<div class="text-4xl font-black text-red-600 mb-6" id="spelling-timer">⏱️ ${spellingTime}с</div>
+<div class="flex justify-center gap-3 mb-6">
+${w.split('').map((l, i) => `<input type="text" maxlength="1" class="w-16 h-16 text-center text-3xl font-bold border-4 border-cyan-300 rounded-xl" id="sl-${i}" oninput="moveSpellingFocus(${i}, ${w.length})" onkeypress="if(event.key==='Enter')checkSpelling()">`).join('')}
+</div>
+<button class="btn-3d" onclick="checkSpelling()">Проверить</button>
+<p id="spelling-result"></p>
+`;
+document.getElementById('sl-0').focus();
+spellingTimer = setInterval(() => {
+spellingTime--;
+document.getElementById('spelling-timer').textContent = `⏱️ ${spellingTime}с`;
+if (spellingTime <= 0) {
+clearInterval(spellingTimer);
+document.getElementById('spelling-result').innerHTML = '<p class="text-3xl text-red-600 font-bold">⏰ Время вышло!</p>';
+spellingIdx++;
+setTimeout(showSpellingWord, 1500);
+}
+}, 1000);
+}
+
+function moveSpellingFocus(idx, len) { if (idx < len - 1) document.getElementById(`sl-${idx + 1}`).focus(); }
+
+function checkSpelling() {
+const w = spellingWords[spellingIdx];
+const input = Array.from({ length: w.length }, (_, i) => document.getElementById(`sl-${i}`).value.toLowerCase()).join('');
+if (input === w) {
+document.getElementById('spelling-result').innerHTML = '<p class="text-3xl text-green-600 font-bold">✅ Правильно!</p>';
+addScore(15);
+spellingIdx++;
+clearInterval(spellingTimer);
+setTimeout(showSpellingWord, 1000);
+} else {
+document.getElementById('spelling-result').innerHTML = '<p class="text-3xl text-red-600 font-bold">❌ Попробуй ещё!</p>';
+}
+}
+
+// ==================== READING QUIZ ====================
+function initReadingQuiz() {
+document.getElementById('reading-quiz').innerHTML = `
+<div class="space-y-6">
+<div class="bg-white rounded-2xl p-6 shadow">
+<p class="text-2xl font-bold mb-4">1. What's Sally's problem?</p>
+<div class="flex gap-4 flex-wrap">
+<button class="btn-3d text-xl" onclick="checkReadingQ(this, 'B')">She's got sunburn</button>
+<button class="btn-3d text-xl" onclick="checkReadingQ(this, 'A')">She's got a headache</button>
+<button class="btn-3d text-xl" onclick="checkReadingQ(this, 'C')">She's got a temperature</button>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-6 shadow">
+<p class="text-2xl font-bold mb-4">2. Where is Sally going?</p>
+<div class="flex gap-4 flex-wrap">
+<button class="btn-3d text-xl" onclick="checkReadingQ(this, 'A')">To the pharmacy</button>
+<button class="btn-3d text-xl" onclick="checkReadingQ(this, 'B')">To the beach</button>
+<button class="btn-3d text-xl" onclick="checkReadingQ(this, 'C')">To the pool</button>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-6 shadow">
+<p class="text-2xl font-bold mb-4">3. Why can't Matt be there at 3?</p>
+<div class="flex gap-4 flex-wrap">
+<button class="btn-3d text-xl" onclick="checkReadingQ(this, 'B')">He's at the beach with family</button>
+<button class="btn-3d text-xl" onclick="checkReadingQ(this, 'A')">He's at the pharmacy</button>
+<button class="btn-3d text-xl" onclick="checkReadingQ(this, 'C')">He's got a temperature</button>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-6 shadow">
+<p class="text-2xl font-bold mb-4">4. What time does Matt suggest?</p>
+<div class="flex gap-4 flex-wrap">
+<button class="btn-3d text-xl" onclick="checkReadingQ(this, 'C')">5 o'clock at the pool</button>
+<button class="btn-3d text-xl" onclick="checkReadingQ(this, 'A')">3 o'clock at reception</button>
+<button class="btn-3d text-xl" onclick="checkReadingQ(this, 'B')">4 o'clock at the beach</button>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-6 shadow">
+<p class="text-2xl font-bold mb-4">5. What does Matt suggest for Sally's sunburn?</p>
+<div class="flex gap-4 flex-wrap">
+<button class="btn-3d text-xl" onclick="checkReadingQ(this, 'A')">Stay out of sun</button>
+<button class="btn-3d text-xl" onclick="checkReadingQ(this, 'B')">Go to the beach</button>
+<button class="btn-3d text-xl" onclick="checkReadingQ(this, 'C')">Take an aspirin</button>
+</div>
+</div>
+</div>
+`;
+}
+
+function checkReadingQ(btn, correct) {
+const parent = btn.parentElement;
+parent.querySelectorAll('.btn-3d').forEach(b => b.style.pointerEvents = 'none');
+if (btn.textContent.includes(correct)) { btn.classList.add('btn-success'); addScore(10); }
+else { btn.classList.add('btn-danger'); parent.querySelectorAll('.btn-3d').forEach(b => { if (b.textContent.includes(correct)) b.classList.add('btn-success'); }); }
+}
+
+// ==================== EXTRA 3: AUTO-CHECK WORD FORMATION ====================
+const autoCheckData = [
+{ verb: 'celebrate', answer: 'celebration' },
+{ verb: 'attract', answer: 'attraction' },
+{ verb: 'educate', answer: 'education' },
+{ verb: 'discuss', answer: 'discussion' },
+{ verb: 'invite', answer: 'invitation' },
+{ verb: 'inform', answer: 'information' },
+{ verb: 'solve', answer: 'solution' },
+{ verb: 'decide', answer: 'decision' }
+];
+let autoCheckCorrect = {};
+
+function initAutoCheck() {
+autoCheckCorrect = {};
+const container = document.getElementById('auto-check-extra3');
+let html = '';
+autoCheckData.forEach((item, idx) => {
+html += `<div class="bg-blue-50 rounded-2xl p-6 transition-all" id="ac-${idx}">
+<p class="text-xl font-bold text-gray-700 mb-3">${idx + 1}. <span class="text-cyan-600">${item.verb}</span> → <input type="text" class="fill-input w-64 ml-2" id="ac-input-${idx}" placeholder="..." oninput="autoCheckAnswer(${idx}, '${item.answer}')" autocomplete="off"></p>
+<div id="ac-result-${idx}" class="mt-2 text-xl font-bold"></div>
+</div>`;
+});
+container.innerHTML = html;
+updateAutoCheckScore();
+}
+
+function autoCheckAnswer(idx, correctAnswer) {
+const input = document.getElementById(`ac-input-${idx}`).value.trim().toLowerCase();
+const resultEl = document.getElementById(`ac-result-${idx}`);
+const rowEl = document.getElementById(`ac-${idx}`);
+
+if (input.length === 0) {
+resultEl.innerHTML = '';
+rowEl.className = 'bg-blue-50 rounded-2xl p-6 transition-all';
+document.getElementById(`ac-input-${idx}`).className = 'fill-input w-64 ml-2';
+delete autoCheckCorrect[idx];
+updateAutoCheckScore();
+return;
+}
+
+if (input === correctAnswer.toLowerCase()) {
+resultEl.innerHTML = '<span class="checkmark-anim text-green-600">✅ Правильно!</span>';
+rowEl.className = 'bg-green-50 rounded-2xl p-6 transition-all';
+document.getElementById(`ac-input-${idx}`).className = 'fill-input w-64 ml-2 correct';
+autoCheckCorrect[idx] = true;
+if (!rowEl.dataset.scored) {
+addScore(10);
+rowEl.dataset.scored = 'true';
+}
+} else if (input.length >= correctAnswer.length - 1) {
+// If user has typed almost the full word, show it's wrong
+resultEl.innerHTML = '<span class="text-red-600">❌ Неправильно. Попробуй ещё!</span>';
+rowEl.className = 'bg-red-50 rounded-2xl p-6 transition-all';
+document.getElementById(`ac-input-${idx}`).className = 'fill-input w-64 ml-2 wrong';
+} else {
+// Still typing - clear feedback
+resultEl.innerHTML = '';
+rowEl.className = 'bg-blue-50 rounded-2xl p-6 transition-all';
+document.getElementById(`ac-input-${idx}`).className = 'fill-input w-64 ml-2';
+}
+updateAutoCheckScore();
+}
+
+function updateAutoCheckScore() {
+const count = Object.keys(autoCheckCorrect).length;
+document.getElementById('auto-check-score').textContent = `Правильно: ${count}/${autoCheckData.length}`;
+}
+
+function resetAutoCheck() {
+initAutoCheck();
+}
+
+// ==================== INIT ALL ====================
+function initAll() {
+initVocabQuiz();
+initAdviceQuiz();
+initWFPractice();
+initWFMatch();
+initNotePractice();
+initMemoryGame();
+initScrambleGame();
+initHangman();
+initQuickMatch();
+initTrueFalse();
+initWordFormationRace();
+initSpellingRace();
+initReadingQuiz();
+initAutoCheck();
+}
+
+window.addEventListener('DOMContentLoaded', initAll);
+</script>
+</body>
+</html>
+
